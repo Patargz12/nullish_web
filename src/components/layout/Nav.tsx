@@ -5,6 +5,16 @@ import { Menu, X } from 'lucide-react'
 import { NullishMark } from '../brand/NullishMark'
 import { navLinks, site } from '../../config/site'
 
+// The footer lists every section; the header keeps only the primary ones.
+const headerLinks = navLinks.filter(
+  (link) => link.hash !== 'faq' && link.hash !== 'contact',
+)
+
+const legalLinks = [
+  { to: '/privacy', label: 'Privacy' },
+  { to: '/terms', label: 'Terms' },
+] as const
+
 export function Nav() {
   const [open, setOpen] = useState(false)
 
@@ -24,11 +34,20 @@ export function Nav() {
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">
-          {navLinks.map((link) => (
+          {headerLinks.map((link) => (
             <Link
               key={link.hash}
               to="/"
               hash={link.hash}
+              className="font-mono text-sm text-muted transition-colors hover:text-ink"
+            >
+              {link.label}
+            </Link>
+          ))}
+          {legalLinks.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
               className="font-mono text-sm text-muted transition-colors hover:text-ink"
             >
               {link.label}
@@ -62,11 +81,21 @@ export function Nav() {
           className="border-t border-edge bg-surface px-6 py-4 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {navLinks.map((link) => (
+            {headerLinks.map((link) => (
               <Link
                 key={link.hash}
                 to="/"
                 hash={link.hash}
+                onClick={() => setOpen(false)}
+                className="py-2 font-mono text-sm text-muted transition-colors hover:text-ink"
+              >
+                {link.label}
+              </Link>
+            ))}
+            {legalLinks.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
                 onClick={() => setOpen(false)}
                 className="py-2 font-mono text-sm text-muted transition-colors hover:text-ink"
               >

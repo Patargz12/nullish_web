@@ -3,7 +3,7 @@ import { Mail } from 'lucide-react'
 
 import { NullishMark } from '../brand/NullishMark'
 import { InstagramIcon, PinterestIcon } from '../brand/SocialIcons'
-import { navLinks, site, socials } from '../../config/site'
+import { navLinks, site, socials, uploader } from '../../config/site'
 
 // Entries with a null URL drop out, so unused platforms never ship a dead link.
 const socialLinks = [
@@ -99,6 +99,22 @@ export function Footer() {
                   className="text-sm text-muted transition-colors hover:text-ink"
                 >
                   Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/data-deletion"
+                  className="text-sm text-muted transition-colors hover:text-ink"
+                >
+                  Data Deletion
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/studio"
+                  className="text-sm text-muted transition-colors hover:text-ink"
+                >
+                  {uploader.name}
                 </Link>
               </li>
             </ul>

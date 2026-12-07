@@ -35,6 +35,36 @@ export const socials = {
   pinterest: 'https://ph.pinterest.com/nullish24' as string | null,
 }
 
+/**
+ * The publishing tool reviewed by Google, Meta and TikTok. The name must match
+ * the one registered with each platform, so it lives here and nowhere else.
+ */
+export const uploader = {
+  name: 'Nullish Content Automation',
+  /** Section id on /privacy and /terms, e.g. /privacy#content-automation. */
+  anchor: 'content-automation',
+} as const
+
+/** Shown at the top of /terms, /privacy and /data-deletion. */
+export const legalLastUpdated = '7 December 2026'
+
+/** Third-party policies the legal pages cite. */
+export const policyLinks = {
+  etsyPrivacy: 'https://www.etsy.com/legal/privacy/',
+  printifyPrivacy: 'https://printify.com/privacy-policy/',
+  youtubeTerms: 'https://www.youtube.com/t/terms',
+  googlePrivacy: 'https://policies.google.com/privacy',
+  googlePermissions: 'https://myaccount.google.com/permissions',
+  googleApiUserDataPolicy:
+    'https://developers.google.com/terms/api-services-user-data-policy',
+  metaTerms: 'https://www.facebook.com/terms',
+  metaPrivacy: 'https://www.facebook.com/privacy/policy',
+  instagramTerms: 'https://help.instagram.com/581066165581870',
+  tiktokTerms: 'https://www.tiktok.com/legal/terms-of-service',
+  tiktokGuidelines: 'https://www.tiktok.com/community-guidelines',
+  tiktokPrivacy: 'https://www.tiktok.com/legal/privacy-policy',
+} as const
+
 export const navLinks = [
   { label: 'Products', hash: 'products' },
   { label: 'About', hash: 'about' },
